@@ -6,7 +6,7 @@
 /*   By: miniplop <miniplop@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 22:07:34 by miniplop          #+#    #+#             */
-/*   Updated: 2025/12/27 08:56:12 by miniplop         ###   ########.fr       */
+/*   Updated: 2026/01/09 18:29:01 by pchazalm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,16 +28,16 @@ static void	lock_forks(t_philos *philo)
 {
 	if (philo->name % 2 == 0)
 	{
-		pthread_mutex_lock(&(philo->rules->forks[RIGHT_FORK(philo)]));
+		pthread_mutex_lock(&(philo->rules->forks[right_fork(philo)]));
 		print_event(philo->rules, philo, "has taken a fork");
-		pthread_mutex_lock(&(philo->rules->forks[LEFT_FORK(philo)]));
+		pthread_mutex_lock(&(philo->rules->forks[left_fork(philo)]));
 		print_event(philo->rules, philo, "has taken a fork");
 	}
 	else
 	{
-		pthread_mutex_lock(&(philo->rules->forks[LEFT_FORK(philo)]));
+		pthread_mutex_lock(&(philo->rules->forks[left_fork(philo)]));
 		print_event(philo->rules, philo, "has taken a fork");
-		pthread_mutex_lock(&(philo->rules->forks[RIGHT_FORK(philo)]));
+		pthread_mutex_lock(&(philo->rules->forks[right_fork(philo)]));
 		print_event(philo->rules, philo, "has taken a fork");
 	}
 }
@@ -51,8 +51,8 @@ static void	eat(t_philos *philo)
 	philo->nb_meal++;
 	pthread_mutex_unlock(&(philo->rules->state));
 	usleep(philo->rules->eat * 1000);
-	pthread_mutex_unlock(&(philo->rules->forks[LEFT_FORK(philo)]));
-	pthread_mutex_unlock(&(philo->rules->forks[RIGHT_FORK(philo)]));
+	pthread_mutex_unlock(&(philo->rules->forks[left_fork(philo)]));
+	pthread_mutex_unlock(&(philo->rules->forks[right_fork(philo)]));
 }
 
 void	*routine(void *arg)

@@ -6,12 +6,12 @@
 /*   By: miniplop <miniplop@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 14:46:32 by miniplop          #+#    #+#             */
-/*   Updated: 2025/12/27 09:46:11 by miniplop         ###   ########.fr       */
+/*   Updated: 2026/01/09 18:32:09 by pchazalm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
-#define PHILO_H
+# define PHILO_H
 
 # include <pthread.h>
 # include <sys/time.h>
@@ -19,11 +19,7 @@
 # include <stdio.h>
 # include <unistd.h>
 
-# define LEFT_FORK(p)   ((p)->name - 1)
-# define RIGHT_FORK(p)   ((p)->name % (p)->rules->nb_philo)
-
-
-typedef struct	s_rules
+typedef struct s_rules
 {
 	int				nb_philo;
 	long			die;
@@ -55,11 +51,13 @@ int		philo_pars(int ac, char **av);
 long	philo_atol(char *str);
 void	*ft_calloc(size_t nmemb, size_t size);
 void	free_array(void **arr, int size);
-long	gettime();
+long	gettime(void);
 void	destroy_forks(t_rules *rules);
 
 // routine
 void	*routine(void *args);
+int		left_fork(t_philos *p);
+int		right_fork(t_philos *p);
 
 // init
 int		init(int ac, char **av, t_rules *rules, t_philos **philos);

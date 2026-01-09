@@ -6,7 +6,7 @@
 /*   By: miniplop <miniplop@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 15:06:31 by miniplop          #+#    #+#             */
-/*   Updated: 2025/12/27 10:14:48 by miniplop         ###   ########.fr       */
+/*   Updated: 2026/01/09 18:33:29 by pchazalm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ static int	is_in_limit(char *str, int i)
 static int	is_digit(char c)
 {
 	static const unsigned char	hash[127] = {['0'] = 1, ['1'] = 1, ['2'] = 1,
-		['3'] = 1, ['4'] = 1, ['5'] = 1, ['6'] = 1,
-		['7'] = 1, ['8'] = 1, ['9'] = 1};
+	['3'] = 1, ['4'] = 1, ['5'] = 1, ['6'] = 1,
+	['7'] = 1, ['8'] = 1, ['9'] = 1};
 	unsigned char				uc;
 
 	uc = (unsigned char)c;
@@ -46,13 +46,13 @@ int	philo_pars(int ac, char **av)
 	int		i;
 	int		j;
 
-	i = 1;
+	i = 0;
 	if (ac < 5 || ac > 6)
 	{
 		write(2, "must have 5 or 6 args\n", 22);
 		return (0);
 	}
-	while (i < ac)
+	while (++i < ac)
 	{
 		j = 0;
 		while (av[i][j])
@@ -66,7 +66,6 @@ int	philo_pars(int ac, char **av)
 		}
 		if (!is_in_limit(av[i], i))
 			return (0);
-		i++;
 	}
 	return (1);
 }

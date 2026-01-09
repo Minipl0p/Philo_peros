@@ -28,6 +28,7 @@ SRCS :=	src/main.c \
 		src/init.c \
 		src/routine.c \
 		src/monitoring.c \
+		src/fork.c \
 
 SRCS_BONUS :=	src_bonus/main_bonus.c \
 				src_bonus/pars_bonus.c \

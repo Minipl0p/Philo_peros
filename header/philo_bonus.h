@@ -6,12 +6,12 @@
 /*   By: miniplop <miniplop@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 14:46:32 by miniplop          #+#    #+#             */
-/*   Updated: 2025/12/28 19:12:33 by miniplop         ###   ########.fr       */
+/*   Updated: 2026/01/09 18:32:36 by pchazalm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_BONUS_H
-#define PHILO_BONUS_H
+# define PHILO_BONUS_H
 
 # include <pthread.h>
 # include <semaphore.h>
@@ -21,7 +21,7 @@
 # include <stdio.h>
 # include <unistd.h>
 
-typedef struct	s_rules
+typedef struct s_rules
 {
 	int			nb_philo;
 	long		die;
@@ -36,7 +36,7 @@ typedef struct	s_rules
 	pthread_t	eat_done;
 }				t_rules;
 
-typedef struct	s_philo
+typedef struct s_philo
 {
 	int		name;
 	long	last_meal;
