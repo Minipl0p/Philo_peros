@@ -6,7 +6,7 @@
 /*   By: miniplop <miniplop@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 22:07:34 by miniplop          #+#    #+#             */
-/*   Updated: 2025/12/27 14:32:06 by miniplop         ###   ########.fr       */
+/*   Updated: 2026/01/10 12:46:50 by pchazalm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ void	*routine(void *arg)
 	}
 	while (1)
 	{
+		usleep(50);
 		eat(philo);
 		print_event(philo, "is sleeping");
 		usleep(philo->rules->sleep * 1000);
