@@ -6,7 +6,7 @@
 /*   By: pchazalm <pchazalm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 22:07:34 by miniplop          #+#    #+#             */
-/*   Updated: 2026/01/10 12:46:53 by pchazalm         ###   ########.fr       */
+/*   Updated: 2026/01/12 10:25:58 by pchazalm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,28 +44,6 @@ static void	lock_forks(t_philos *philo)
 	}
 }
 
-static void	philo_usleep(t_philos *philo, int usleep_time)
-{
-	int	i;
-
-	i = 0;
-	while (i < (usleep_time * 1000))
-	{
-		usleep(100);
-		i += 100;
-		// if (i % 10000 == 0)
-		// {
-			pthread_mutex_lock(&(philo->rules->state));
-			if (philo->rules->is_finish == 1)
-			{
-				pthread_mutex_unlock(&(philo->rules->state));
-				break ;
-			}
-			pthread_mutex_unlock(&(philo->rules->state));
-		// }
-	}
-}
-
 static void	eat(t_philos *philo)
 {
 	lock_forks(philo);
@@ -74,7 +52,6 @@ static void	eat(t_philos *philo)
 	philo->last_meal = gettime() - philo->rules->start_time;
 	philo->nb_meal++;
 	pthread_mutex_unlock(&(philo->rules->state));
-	// philo_usleep(philo, philo->rules->eat);
 	usleep(1000 * philo->rules->eat);
 	pthread_mutex_unlock(&(philo->rules->forks[left_fork(philo)]));
 	pthread_mutex_unlock(&(philo->rules->forks[right_fork(philo)]));
@@ -93,7 +70,7 @@ void	*routine(void *arg)
 	}
 	while (1)
 	{
-		usleep(50);
+		usleep(100);
 		pthread_mutex_lock(&(philo->rules->state));
 		if (philo->rules->is_finish == 1)
 		{
@@ -102,9 +79,8 @@ void	*routine(void *arg)
 		}
 		pthread_mutex_unlock(&(philo->rules->state));
 		eat(philo);
-		// print_event(philo->rules, philo, "is sleeping");
+		print_event(philo->rules, philo, "is sleeping");
 		usleep(1000 * philo->rules->sleep);
-		philo_usleep(philo, philo->rules->sleep);
 		print_event(philo->rules, philo, "is thinking");
 	}
 	return (NULL);
